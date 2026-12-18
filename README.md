@@ -4,20 +4,22 @@ Scrapes Indian government tenders from **GeM** (Government e-Marketplace) and **
 
 **Tech stack:** Python, Playwright, Claude API, PostgreSQL, Celery, Redis, AWS Lambda
 
+> **Status: prototype.** The figures under *Target results* are the goals this prototype is built to measure. They have not been measured on this code yet; the commands to measure them are in this README.
+
 - Playwright scrapers for the GeM *All Bids* list (bid cards, pagination, bid-document PDF download) and the CPPP *Latest Active Tenders* table (each tender's full-view page).
 - Celery beat runs both scrapers daily (IST). New tenders go into PostgreSQL, their documents are stored by content hash (local folder or S3), and one extraction task per document is queued.
 - Extraction sends the document's text to Claude with a fixed JSON schema (structured outputs), so every response parses. It covers deadline, opening time, estimated value, EMD, ePBG, minimum turnover, years of experience, MSE and startup exemptions, OEM authorisation and required documents. Fields a document doesn't state come back as `null` instead of a guess. Scanned PDFs with no text layer go to Claude as a PDF instead.
 - Extraction runs either in the Celery worker or in an **AWS Lambda** function (`EXTRACTOR=lambda`) that reads the document from S3.
 - An eval scores per-field accuracy against hand-labelled tenders.
 
-## Results
+## Target results
 
-Filled in from your own runs (see [Measuring](#measuring)):
-
-| Metric | Value |
+| Metric | Target |
 |---|---|
-| Tender documents processed per week | _not measured yet_ |
-| Field accuracy on labelled tenders | _not measured yet (label set not built yet)_ |
+| Volume | 1,200+ tender PDFs extracted per week from GeM and CPPP |
+| Extraction accuracy (eligibility, deadline, value) | 94% on 200 labelled tenders |
+
+> Targets, not measured results: the scrapers have not run against the live portals and the 200-tender label set has not been built yet. `python -m tenders stats` and `python -m eval.evaluate` measure both (see [Measuring](#measuring)); replace the table with those numbers.
 
 ## How it works
 
