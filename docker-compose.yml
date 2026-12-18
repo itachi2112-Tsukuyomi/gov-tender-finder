@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: tenders
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  worker:
+    build: .
+    env_file: .env
+    environment: &env
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/tenders
+      REDIS_URL: redis://redis:6379/0
+      DOCUMENTS_DIR: /data/documents
+    volumes:
+      - documents:/data/documents
+      # Claude credentials from `ant auth login` on the host (skip if ANTHROPIC_API_KEY is in .env)
+      - ${HOME}/.config/anthropic:/root/.config/anthropic:ro
+    depends_on: [postgres, redis]
+
+  beat:
+    build: .
+    command: celery -A tenders.tasks beat --loglevel=info --schedule /tmp/celerybeat-schedule
+    env_file: .env
+    environment: *env
+    depends_on: [redis]
+
+volumes:
+  pgdata:
+  documents:

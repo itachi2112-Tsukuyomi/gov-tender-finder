@@ -1,0 +1,6 @@
+anthropic>=2.22
+pydantic>=2.7
+pydantic-settings>=2.3
+pdfplumber>=0.11
+pypdf>=5
+boto3>=1.34

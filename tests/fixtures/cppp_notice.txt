@@ -1,0 +1,12 @@
+Organisation Name | Example Directorate of Estates
+Tender Reference Number | EX/AMC/2026-27/14
+Tender ID | 2026_EXD_100001_1
+Tender Type | Open Tender | Tender Category | Services
+Tender Value in ₹ | 18,40,000 | EMD Amount in ₹ | 36,800
+Tender Fee in ₹ | 1,180 | Period Of Work(Days) | 365
+Bid Submission Start Date | 15-Dec-2026 06:00 PM | Bid Submission End Date | 06-Jan-2027 03:00 PM
+Bid Opening Date | 07-Jan-2027 03:30 PM
+Work Description | Comprehensive annual maintenance of 6 passenger lifts at Example Bhawan, Pune.
+Pre Qualification | Average annual turnover of Rs. 10 lakh in the last three financial years; at least 5 years of experience in lift maintenance; MSE exemption not applicable.
+Location | Pune | Pincode | 411001
+Tender Details

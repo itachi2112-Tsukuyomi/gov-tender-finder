@@ -1,0 +1,33 @@
+[project]
+name = "gov-tender-finder"
+version = "0.1.0"
+description = "Daily GeM and CPPP tender scraper with structured LLM extraction of eligibility, deadline and value."
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.22",
+    "playwright>=1.50",
+    "beautifulsoup4>=4.12",
+    "pdfplumber>=0.11",
+    "pypdf>=5",
+    "sqlalchemy>=2.0",
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "celery[redis]>=5.4",
+    "redis>=5",
+    "boto3>=1.34",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "fpdf2>=2.7"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["tenders*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["browser: runs headless Chromium against local fixture pages"]
